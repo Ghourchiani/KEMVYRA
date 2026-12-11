@@ -67,7 +67,7 @@ docker compose run --rm fuzz
 docker compose run --rm dev bash</code></pre>
 
   <h2>Use it as a dependency</h2>
-  <p>The crates are not on crates.io yet; use a path dependency:</p>
+  <p>The crates are published on crates.io:</p><pre><code>cargo add kemvyra</code></pre><p>Or use a path dependency:</p>
 <pre><code>[dependencies]
 kemvyra = { path = "../KEMVYRA/crates/kemvyra", features = ["full"] }</code></pre>
   <p>Then <code>use kemvyra::prelude::*;</code>. The prelude re-exports a <code>Result</code> alias, so write <code>std::result::Result</code> in <code>fn main()</code> when both are in scope.</p>

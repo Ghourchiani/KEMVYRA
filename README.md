@@ -82,7 +82,7 @@ Details: `ARCHITECTURE.md`, `docs/CRYPTOGRAPHIC-DESIGN.md`,
 
 ## Installation
 
-KEMVYRA is **not published** to crates.io. Use it from source:
+KEMVYRA is published on crates.io (v0.1.0). Install the facade, or use it from source:
 
 ```bash
 git clone <repository-url> kemvyra
