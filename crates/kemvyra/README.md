@@ -1,6 +1,6 @@
 # kemvyra
 
-Facade crate for [KEMVYRA](https://github.com/BTF-Kabir-2020/KEMVYRA), the
+Facade crate for [KEMVYRA](https://github.com/Ghourchiani/KEMVYRA), the
 post-quantum cryptography toolkit. Depend on one crate and enable only the
 features you use; the individual crates are also published separately.
 

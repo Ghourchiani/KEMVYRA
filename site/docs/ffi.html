@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C and FFI - KEMVYRA</title>
+  <meta name="description" content="KEMVYRA C ABI v1: kemvyra.h, kemvyra_buffer ownership, error codes, build and link, and a compilable C example.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/ffi.html">
+  <meta property="og:title" content="KEMVYRA C FFI"><meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/ffi.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="index.html" aria-current="page">Documentation</a><a href="security.html">Security</a><a href="faq.html">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>C / FFI Guide</h1>
+  <p>The C ABI lives in <code>kemvyra-ffi</code>, the only crate containing <code>unsafe</code>. It is frozen at version 1 (<code>KEMVYRA_FFI_VERSION 1</code>).</p>
+
+  <h2>Core type and ownership</h2>
+<pre><code>typedef struct { uint8_t *ptr; size_t len; } kemvyra_buffer;</code></pre>
+  <ul>
+    <li><strong>Outputs</strong> are allocated by Rust and must be freed exactly once with <code>kemvyra_free_buffer</code>; freeing zeroizes them.</li>
+    <li><strong>Inputs</strong> are borrowed for the call and never retained.</li>
+    <li>A null data pointer with a zero length is an empty buffer; null with non-zero length is rejected.</li>
+  </ul>
+
+  <h2>Functions</h2>
+  <table>
+    <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>kemvyra_version()</code></td><td>Static version string (do not free).</td></tr>
+      <tr><td><code>kemvyra_last_error()</code></td><td>Thread-local error message (valid until the next call).</td></tr>
+      <tr><td><code>kemvyra_kem_keygen(pk, sk)</code></td><td>ML-KEM-768 keypair (pk 1184 B, sk 64-byte seed).</td></tr>
+      <tr><td><code>kemvyra_kem_encapsulate(pk, ct, ss)</code></td><td>Ciphertext 1088 B + shared secret 32 B.</td></tr>
+      <tr><td><code>kemvyra_kem_decapsulate(sk, ct, ss)</code></td><td>Shared secret (implicit rejection).</td></tr>
+      <tr><td><code>kemvyra_encrypt(pt, pk, env)</code></td><td>Encrypt to a <code>.kvy</code> envelope (pqc mode in v1).</td></tr>
+      <tr><td><code>kemvyra_decrypt(env, sk, pt)</code></td><td>Decrypt a pqc envelope.</td></tr>
+      <tr><td><code>kemvyra_sign(msg, sk, sig)</code></td><td>ML-DSA-65 signature (3309 B).</td></tr>
+      <tr><td><code>kemvyra_verify(msg, sig, pk)</code></td><td>Verify; <code>KEMVYRA_ERR_AUTH</code> when invalid.</td></tr>
+      <tr><td><code>kemvyra_free_buffer(buf)</code></td><td>Release an output buffer.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Error codes</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Name</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td><code>KEMVYRA_OK</code></td></tr>
+      <tr><td>1</td><td><code>KEMVYRA_ERR_NULL</code></td></tr>
+      <tr><td>2</td><td><code>KEMVYRA_ERR_LENGTH</code></td></tr>
+      <tr><td>3</td><td><code>KEMVYRA_ERR_AUTH</code></td></tr>
+      <tr><td>4</td><td><code>KEMVYRA_ERR_FORMAT</code></td></tr>
+      <tr><td>5</td><td><code>KEMVYRA_ERR_UNSUPPORTED</code></td></tr>
+      <tr><td>6</td><td><code>KEMVYRA_ERR_IO</code></td></tr>
+      <tr><td>7</td><td><code>KEMVYRA_ERR_INTERNAL</code></td></tr>
+      <tr><td>8</td><td><code>KEMVYRA_ERR_STATE</code></td></tr>
+      <tr><td>9</td><td><code>KEMVYRA_ERR_OVERFLOW</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Build, link and run</h2>
+<pre><code>cargo build -p kemvyra-ffi --release
+# Linux:   target/release/libkemvyra_ffi.so
+# Windows: target/release/kemvyra_ffi.dll
+# macOS:   target/release/libkemvyra_ffi.dylib
+
+cc -std=c11 -I crates/kemvyra-ffi/include example.c \
+   -L target/release -lkemvyra_ffi -o example
+LD_LIBRARY_PATH=target/release ./example</code></pre>
+  <p>The repository's <code>examples/c</code> contains a complete program and Makefile; <code>docker compose run --rm ffi</code> builds, compiles, runs it and then runs the Rust-side FFI tests.</p>
+
+  <h2>Example (C)</h2>
+<pre><code>#include "kemvyra.h"
+
+kemvyra_buffer pk = {0}, sk = {0}, ct = {0}, ss = {0};
+if (kemvyra_kem_keygen(&amp;pk, &amp;sk) != KEMVYRA_OK) {
+    /* see kemvyra_last_error() */
+}
+kemvyra_kem_encapsulate(&amp;pk, &amp;ct, &amp;ss);
+kemvyra_free_buffer(&amp;pk);
+kemvyra_free_buffer(&amp;sk);
+kemvyra_free_buffer(&amp;ct);
+kemvyra_free_buffer(&amp;ss);</code></pre>
+
+  <h2>Safety properties and ABI limits</h2>
+  <ul>
+    <li>Every entry point validates pointers/lengths and runs inside <code>catch_unwind</code>: a panic returns <code>KEMVYRA_ERR_INTERNAL</code>, never an unwind into C.</li>
+    <li>The caller guarantees readable inputs and writable output slots for the call duration.</li>
+    <li>v1 limits: encrypt/decrypt are pqc-only over the ABI; hybrid envelopes come from the CLI or Rust API. No streaming API over C.</li>
+  </ul>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

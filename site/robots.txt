@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ghourchiani.github.io/KEMVYRA/sitemap.xml

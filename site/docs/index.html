@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation - KEMVYRA</title>
+  <meta name="description" content="KEMVYRA documentation: architecture, algorithms, CLI, Rust API, C FFI, file formats, security limitations, roadmap, benchmarks and FAQ.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/">
+  <meta property="og:title" content="KEMVYRA Documentation">
+  <meta property="og:description" content="Architecture, algorithms, CLI, Rust API, C FFI, formats, security, roadmap, benchmarks, FAQ.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Documentation</a>
+      <a href="security.html">Security</a>
+      <a href="faq.html">FAQ</a>
+      <a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a>
+      <button class="icon" data-theme-toggle type="button" aria-label="Toggle color theme">Light</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Documentation</h1>
+  <p class="lead">Everything about KEMVYRA v0.1.0 - the Rust-native post-quantum cryptography toolkit.</p>
+  <input class="search" type="search" placeholder="Search documentation..." data-search aria-label="Search documentation">
+  <ul class="search-list">
+    <li data-search-item="Architecture crates workspace ffi cli facade dependency graph"><a href="architecture.html"><strong>Architecture</strong></a><p>The eight crates, their responsibilities, feature flags and data flows.</p></li>
+    <li data-search-item="Cryptographic algorithms ml-kem ml-dsa x25519 hybrid hkdf aes-gcm argon2id"><a href="algorithms.html"><strong>Cryptographic Algorithms</strong></a><p>ML-KEM-768, ML-DSA-65, X25519, the experimental hybrid combiner, HKDF and AES-GCM.</p></li>
+    <li data-search-item="Getting started installation build test rust docker msrv"><a href="getting-started.html"><strong>Getting Started and Installation</strong></a><p>Requirements, build, test, examples and Docker profiles.</p></li>
+    <li data-search-item="CLI commands keygen encrypt decrypt sign verify inspect benchmark exit codes"><a href="cli.html"><strong>CLI Guide</strong></a><p>All eight commands with real options, examples and exit codes.</p></li>
+    <li data-search-item="Rust API facade prelude features crates examples"><a href="rust-api.html"><strong>Rust API</strong></a><p>The facade, feature flags and working code examples.</p></li>
+    <li data-search-item="C FFI ABI header kemvyra.h buffer ownership error codes"><a href="ffi.html"><strong>C / FFI Guide</strong></a><p>The frozen v1 C ABI, header, memory ownership and error handling.</p></li>
+    <li data-search-item="File formats kvy envelope kkey ksig binary layout"><a href="formats.html"><strong>Cryptographic Formats</strong></a><p>The <code>.kvy</code> envelope, <code>KKEY</code> and <code>KSIG</code> containers.</p></li>
+    <li data-search-item="Security limitations audit kat differential fips side-channel windows production"><a href="security.html"><strong>Security and Limitations</strong></a><p>What is established, what is not, and what to avoid.</p></li>
+    <li data-search-item="Roadmap future iot embedded planned"><a href="roadmap.html"><strong>Roadmap</strong></a><p>Implemented, planned, and long-term research (IoT is not implemented).</p></li>
+    <li data-search-item="Benchmarks criterion performance numbers"><a href="benchmarks.html"><strong>Benchmarks</strong></a><p>Criterion methodology and recorded results.</p></li>
+    <li data-search-item="FAQ questions production quantum-proof fips iot hybrid"><a href="faq.html"><strong>FAQ</strong></a><p>Common questions answered honestly.</p></li>
+    <li data-search-item="Contributing pull request review tests"><a href="contributing.html"><strong>Contributing</strong></a><p>How to propose changes and what reviewers expect.</p></li>
+  </ul>
+  <p data-search-empty hidden>No matching page.</p>
+  <p class="small">Blog: <a href="../blog/index.html">articles</a>. The same material is mirrored in the <a href="https://github.com/Ghourchiani/KEMVYRA/wiki">GitHub Wiki</a>.</p>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0 - MIT OR Apache-2.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="https://github.com/Ghourchiani/KEMVYRA/releases">Releases</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

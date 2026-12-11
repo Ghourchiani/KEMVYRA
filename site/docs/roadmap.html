@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap - KEMVYRA</title>
+  <meta name="description" content="KEMVYRA roadmap: what is implemented in v0.1.0, what verification remains, and long-term research (IoT is not implemented).">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/roadmap.html">
+  <meta property="og:title" content="KEMVYRA Roadmap"><meta property="og:type" content="article"><meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/roadmap.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="index.html" aria-current="page">Documentation</a><a href="security.html">Security</a><a href="faq.html">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>Roadmap</h1>
+  <p>Separating what exists from what is planned. No dates are promised.</p>
+  <h2>Implemented (v0.1.0)</h2>
+  <ul>
+    <li>ML-KEM-768, ML-DSA-65, X25519 wrappers; experimental hybrid combiner.</li>
+    <li>Streaming <code>.kvy</code> envelope, <code>KKEY</code> and <code>KSIG</code> formats.</li>
+    <li>CLI (8 commands), Rust API (8 crates + facade), C ABI v1.</li>
+    <li>Docker profiles, Criterion benches, property tests, fuzz targets.</li>
+    <li>81 tests; clippy, rustfmt and rustdoc clean; MSRV 1.88 verified.</li>
+  </ul>
+  <h2>Remaining verification work</h2>
+  <ul>
+    <li>Official NIST ACVP KAT vectors for ML-KEM-768 and ML-DSA-65 (X25519 already has RFC 7748 vectors).</li>
+    <li>Differential testing against a second implementation.</li>
+    <li>Independent cryptographic audit - the highest-value open item, especially for the hybrid combiner.</li>
+    <li>Side-channel review with measurements (current work is a preliminary inspection).</li>
+    <li>Windows key-file ACL hardening decision and implementation.</li>
+    <li>Planned RustCrypto major migration (<code>aes-gcm</code> 0.11, <code>hkdf</code> 0.13, <code>sha2</code> 0.11, <code>argon2</code> 0.6, <code>getrandom</code> 0.4).</li>
+  </ul>
+  <h2>Long-term research (not implemented)</h2>
+  <ul>
+    <li>Crypto agility: validated algorithm registry, typed keys, versioned metadata.</li>
+    <li>Standardized hybrid profiles (for example X-Wing).</li>
+    <li>TLS 1.3 and X.509/PKI integration as adapters to existing stacks.</li>
+    <li>Embedded/IoT: <code>no_std</code>, ARM targets, gateway architecture, hardware RNG and secure key storage.</li>
+  </ul>
+  <div class="notice"><strong>IoT and industrial support is a future direction only.</strong> There is no firmware, MQTT, ESP32/STM32 code or industrial gateway in this project. Research documents describe the design; none of it is shipped.</div>
+  <h2>Non-goals</h2>
+  <p>Quantum simulators, QPUs, Silq/Q#, web dashboards, cloud KMS/HSM, blockchain, multi-recipient envelopes, distributed KMS, microservices, database backends.</p>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

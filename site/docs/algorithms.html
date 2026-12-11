@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cryptographic Algorithms - KEMVYRA</title>
+  <meta name="description" content="ML-KEM-768, ML-DSA-65, X25519, the experimental KEMVYRA hybrid combiner, HKDF-SHA-256 and AES-256-GCM: roles, sizes and standards.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/algorithms.html">
+  <meta property="og:title" content="KEMVYRA Cryptographic Algorithms"><meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/algorithms.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="index.html">Documentation</a><a href="architecture.html">Architecture</a><a href="security.html">Security</a><a href="faq.html">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>Cryptographic Algorithms</h1>
+  <p class="lead">Standardized primitives from vetted implementations, plus one KEMVYRA-defined construction that is experimental.</p>
+
+  <h2>ML-KEM-768 (FIPS 203)</h2>
+  <p>Key encapsulation: an encapsulation key produces a ciphertext and a shared secret; the decapsulation key recovers it. Sizes: public key 1184 B, secret seed 64 B, ciphertext 1088 B, shared secret 32 B. Decapsulation uses <strong>implicit rejection</strong> for invalid ciphertexts - it returns an unrelated secret rather than an error - so authenticity must come from the AEAD that consumes it.</p>
+
+  <h2>ML-DSA-65 (FIPS 204)</h2>
+  <p>Digital signatures at NIST security category 3. Sizes: verifying key 1952 B, signing seed 32 B, signature 3309 B. Signing is deterministic (the FIPS 204 permitted variant); the randomized variant is not exposed in v1.</p>
+
+  <h2>X25519 (RFC 7748)</h2>
+  <p>Curve25519 Diffie-Hellman with 32-byte keys. KEMVYRA rejects an all-zero shared secret (low-order peer points). A non-zero result alone does not prove contributory behavior; the hybrid construction additionally binds both public keys into the derivation.</p>
+
+  <h2>Hybrid X25519 + ML-KEM-768 (KEMVYRA-defined - experimental)</h2>
+  <p>Combines the classical and post-quantum secrets so an attacker must break both.</p>
+<pre><code>transcript = "KEMVYRA-hybrid-v1"
+           || LP(mlkem_ciphertext) || LP(x25519_ephemeral_public)
+           || LP(mlkem_public_key) || LP(x25519_public_key)
+salt       = SHA-256(transcript)
+ikm        = x25519_shared_secret || mlkem_shared_secret
+okm        = HKDF-SHA-256(salt, ikm, info = "KEMVYRA hybrid KEM v1", 32 bytes)</code></pre>
+  <ul>
+    <li><strong>Domain separation:</strong> fixed label and a distinct HKDF info string.</li>
+    <li><strong>Transcript binding:</strong> every component is length-prefixed into the salt; substitution changes the key.</li>
+    <li><strong>No silent fallback:</strong> both secrets are required.</li>
+    <li><strong>Not standardized:</strong> it has not been externally reviewed. A published alternative using the same primitives is X-Wing.</li>
+  </ul>
+
+  <h2>HKDF-SHA-256 (RFC 5869)</h2>
+  <table>
+    <thead><tr><th>Purpose</th><th>Info label</th></tr></thead>
+    <tbody>
+      <tr><td>FEK wrap key</td><td><code>KEMVYRA fek wrap v1</code> + header digest</td></tr>
+      <tr><td>Per-chunk key</td><td><code>KEMVYRA chunk v1</code> + suite id + chunk index</td></tr>
+      <tr><td>Final record key</td><td><code>KEMVYRA final v1</code> + suite id</td></tr>
+    </tbody>
+  </table>
+
+  <h2>AES-256-GCM (SP 800-38D)</h2>
+  <p>AEAD for the FEK wrap and every content chunk (32-byte key, 12-byte nonce, 16-byte tag). Every key is used once: the FEK and per-chunk keys are unique, with random nonces layered on top.</p>
+
+  <h2>Argon2id (RFC 9106)</h2>
+  <p>Password-based key derivation for protected key files: 19 MiB, 2 iterations, 1 lane by default (OWASP minimum), with parameters validated on read.</p>
+
+  <div class="notice">Using a standardized algorithm is not the same as a secure system. Implementation bugs, side channels and protocol misuse remain possible. See <a href="security.html">Security and Limitations</a>.</div>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

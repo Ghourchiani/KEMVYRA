@@ -1,6 +1,6 @@
 # kemvyra-core
 
-Shared vocabulary for the [KEMVYRA](https://github.com/BTF-Kabir-2020/KEMVYRA) post-quantum
+Shared vocabulary for the [KEMVYRA](https://github.com/Ghourchiani/KEMVYRA) post-quantum
 cryptography toolkit: algorithm and suite identifiers, key kinds, byte-size
 constants, envelope configuration and the common error type.
 

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ - KEMVYRA</title>
+  <meta name="description" content="KEMVYRA FAQ: what it is, whether it is production-ready, quantum-proof claims, ML-KEM and ML-DSA, hybrid construction, FIPS validation, industrial use, build, CLI/FFI and contributing.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/faq.html">
+  <meta property="og:title" content="KEMVYRA FAQ"><meta property="og:type" content="article"><meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/faq.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="index.html" aria-current="page">Documentation</a><a href="security.html">Security</a><a href="faq.html" aria-current="page">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>FAQ</h1>
+  <h2>What is KEMVYRA?</h2>
+  <p>A Rust-native post-quantum cryptography toolkit: ML-KEM-768, ML-DSA-65, X25519, an experimental hybrid exchange, streaming <code>.kvy</code> file encryption, key files, a CLI, a Rust API and a C ABI. It composes vetted implementations; it does not invent primitives.</p>
+  <h2>Is it production-ready?</h2>
+  <p>No. It is experimental, not independently audited, and the hybrid construction is unreviewed. Use it for experiments, research and integration work - not as the sole protection of production-critical data.</p>
+  <h2>Is it really quantum-proof?</h2>
+  <p>No such claim is made. Post-quantum algorithms are designed to resist quantum attacks, but that is not "unbreakable", and implementation, side-channel or protocol bugs can still break a system.</p>
+  <h2>What roles do ML-KEM and ML-DSA play?</h2>
+  <p>ML-KEM-768 (FIPS 203) establishes shared secrets for envelope key establishment and the PQ half of the hybrid exchange. ML-DSA-65 (FIPS 204) signs data and <code>KSIG</code> containers.</p>
+  <h2>What is the hybrid construction?</h2>
+  <p>X25519 and ML-KEM-768 combined with HKDF-SHA-256, binding both ciphertexts and both public keys. An attacker must break both. It is KEMVYRA-defined and experimental - not a standardized hybrid KEM - and needs external review.</p>
+  <h2>Is it FIPS validated?</h2>
+  <p>No. It uses FIPS-standardized algorithms, but there is no CMVP certificate and no validation claim.</p>
+  <h2>Is it suitable for industrial use?</h2>
+  <p>Not yet. The industrial/IoT path is a documented future direction only; there is no firmware or industrial runtime. Use it only as an experimental component inside a reviewed system.</p>
+  <h2>How do I build and test it?</h2>
+  <p><code>git clone https://github.com/Ghourchiani/KEMVYRA.git &amp;&amp; cd KEMVYRA &amp;&amp; cargo build --release &amp;&amp; cargo test --workspace</code>. Rust 1.88+ required.</p>
+  <h2>How do I use the CLI and FFI?</h2>
+  <p>CLI: <code>kemvyra --help</code>, full reference in the <a href="cli.html">CLI guide</a>. FFI: build <code>kemvyra-ffi</code>, include <code>kemvyra.h</code>, free outputs with <code>kemvyra_free_buffer</code> - see the <a href="ffi.html">FFI guide</a>.</p>
+  <h2>How can I contribute?</h2>
+  <p>Open an issue or a pull request with tests and documentation. Review, test vectors and cryptographic analysis are especially welcome. Never report a vulnerability publicly. See <a href="contributing.html">Contributing</a>.</p>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

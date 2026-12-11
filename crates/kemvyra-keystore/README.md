@@ -1,7 +1,7 @@
 # kemvyra-keystore
 
 Versioned key files with optional password protection for
-[KEMVYRA](https://github.com/BTF-Kabir-2020/KEMVYRA).
+[KEMVYRA](https://github.com/Ghourchiani/KEMVYRA).
 
 A key file is a small, fully specified binary container (`KKEY` magic) that
 stores one key of a known `KeyKind`. Public keys carry a SHA-256 corruption

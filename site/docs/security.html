@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security and Limitations - KEMVYRA</title>
+  <meta name="description" content="KEMVYRA security status: experimental hybrid construction, no independent audit, incomplete KAT and differential testing, side-channel limitations, no FIPS validation, not production-ready.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/security.html">
+  <meta property="og:title" content="KEMVYRA Security and Limitations"><meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/security.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="index.html">Documentation</a><a href="security.html" aria-current="page">Security</a><a href="faq.html">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>Security and Limitations</h1>
+  <div class="notice danger"><strong>Experimental software.</strong> KEMVYRA v0.1.0 has not undergone a complete independent cryptographic security audit and must not be relied upon as the sole protection for production-critical or highly sensitive data.</div>
+
+  <h2>What is established</h2>
+  <ul>
+    <li>81 automated tests pass (unit, integration, property, negative, CLI process, FFI), plus fuzz targets, Miri on the core crate and AddressSanitizer on the encryption crate.</li>
+    <li><code>cargo audit</code> / <code>cargo deny</code> report no known vulnerabilities in the dependency graph at the last check.</li>
+    <li>Envelope tampering, truncation, reordering and header substitution are tested and rejected.</li>
+    <li>The C boundary validates pointers and lengths and catches panics.</li>
+  </ul>
+
+  <h2>What is NOT established</h2>
+  <ul>
+    <li><strong>No independent cryptographic audit</strong> of the design or the code.</li>
+    <li><strong>The hybrid construction is experimental</strong> - KEMVYRA-defined, not a standardized hybrid KEM, not externally reviewed.</li>
+    <li><strong>Official KAT coverage is incomplete</strong> - X25519 is checked against RFC 7748 vectors; ML-KEM and ML-DSA are not yet checked against NIST ACVP vectors.</li>
+    <li><strong>Differential testing has not been completed</strong> against a second implementation.</li>
+    <li><strong>Side-channel resistance is not comprehensively established</strong> - preliminary code inspection only, no timing or power measurements; constant-time behavior relies on upstream crates.</li>
+    <li><strong>Windows key-file protection is incomplete</strong> - 0600 on Unix, no ACL hardening on Windows.</li>
+    <li><strong>No FIPS validation</strong> - no CMVP certificate; using a FIPS-standardized algorithm is not FIPS validation.</li>
+    <li><strong>No complete quantum security claim</strong> - post-quantum algorithms address known quantum threats; they do not make a system unbreakable.</li>
+  </ul>
+
+  <h2>Standard algorithm vs secure system</h2>
+  <p>Using ML-KEM or ML-DSA means using a standardized primitive - not that the resulting system is secure. Security also depends on key management, randomness, side channels, implementation bugs, protocol composition and the surrounding OS. KEMVYRA's own composition (hybrid combiner, container formats, FFI) is part of the trust base and the least reviewed part.</p>
+
+  <h2>Threat model summary</h2>
+  <p><strong>Assets:</strong> private keys, plaintext, the FEK and derived keys, signatures, key files, format integrity. <strong>Adversaries:</strong> passive, active (modify/truncate/reorder/replay), local, supply chain. <strong>Assumed trusted:</strong> the OS CSPRNG, OS file permissions, the RustCrypto/dalek implementations, and the user's protection of keys and passwords.</p>
+
+  <h2>Practical guidance</h2>
+  <ul>
+    <li>Use strong, unique passwords for protected key files; back up keys (loss is unrecoverable).</li>
+    <li>Treat authentication failures as hard errors.</li>
+    <li>For production-critical data: wait for external review, or do not rely on KEMVYRA alone.</li>
+    <li>Report vulnerabilities privately - never in a public issue.</li>
+  </ul>
+
+  <h2>Known functional limits</h2>
+  <ul>
+    <li>No global anti-replay for files - freshness must be added by the caller.</li>
+    <li>In-memory APIs hold the whole plaintext in RAM; use the file APIs for large data.</li>
+    <li>Embedded/IoT support is a future direction only - no microcontroller support exists.</li>
+  </ul>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

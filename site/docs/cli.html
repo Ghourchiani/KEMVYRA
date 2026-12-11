@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLI Guide - KEMVYRA</title>
+  <meta name="description" content="The kemvyra CLI: version, keygen, encrypt, decrypt, sign, verify, inspect and benchmark with real options, JSON output and exit codes.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/cli.html">
+  <meta property="og:title" content="KEMVYRA CLI Guide"><meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/cli.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="index.html" aria-current="page">Documentation</a><a href="security.html">Security</a><a href="faq.html">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>CLI Guide</h1>
+  <p>Global flags on every subcommand: <code>--json</code> and <code>-q</code>/<code>--quiet</code>.</p>
+  <h2>Commands</h2>
+<pre><code>kemvyra version [--json]
+kemvyra keygen --out &lt;dir&gt; [--type kem|signing] [--mode auto|pqc|hybrid] [--password &lt;pw&gt;] [--force]
+kemvyra encrypt --input &lt;file&gt; --output &lt;file.kvy&gt; --kem-pub &lt;file&gt; [--x25519-pub &lt;file&gt;] [--mode auto|pqc|hybrid] [--chunk-size &lt;bytes&gt;] [--force]
+kemvyra decrypt --input &lt;file.kvy&gt; --output &lt;file&gt; --kem-key &lt;file&gt; [--x25519-key &lt;file&gt;] [--password &lt;pw&gt;] [--force]
+kemvyra sign --input &lt;file&gt; --output &lt;file.sig&gt; --signing-key &lt;file&gt; [--password &lt;pw&gt;] [--force]
+kemvyra verify --input &lt;file&gt; --signature &lt;file.sig&gt; --signing-pub &lt;file&gt;
+kemvyra inspect --input &lt;file&gt;
+kemvyra benchmark [--large] [--json]</code></pre>
+  <h2>Notes per command</h2>
+  <ul>
+    <li><strong>keygen:</strong> <code>--type kem</code> writes <code>kem.pub</code>/<code>kem.key</code>; hybrid mode also writes <code>x25519.pub</code>/<code>x25519.key</code>. <code>--password</code> or <code>KEMVYRA_PASSWORD</code> protects secret keys with Argon2id + AES-256-GCM.</li>
+    <li><strong>encrypt:</strong> <code>--mode auto</code> picks hybrid when <code>--x25519-pub</code> is given. Chunk size 4096..16777216, default 1048576. Output is atomic (temp file + rename).</li>
+    <li><strong>decrypt:</strong> the header decides the mode; pqc rejects <code>--x25519-key</code>, hybrid requires it. A failed decrypt leaves nothing at the output path.</li>
+    <li><strong>verify:</strong> valid signature exits 0; an invalid one exits 1; a malformed file exits 4.</li>
+    <li><strong>inspect:</strong> reads only the header (<code>KVY1</code> envelope or <code>KKEY</code> key file); nothing is decrypted or authenticated.</li>
+  </ul>
+  <h2>Exit codes</h2>
+  <table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td>0</td><td>success</td></tr>
+    <tr><td>1</td><td>generic/internal error; <code>verify</code> also uses 1 for an invalid signature</td></tr>
+    <tr><td>3</td><td>authentication failed</td></tr>
+    <tr><td>4</td><td>invalid format/key/ciphertext/version/algorithm</td></tr>
+    <tr><td>5</td><td>I/O error</td></tr>
+    <tr><td>6</td><td>key-protection failure</td></tr>
+    <tr><td>7</td><td>destination already exists</td></tr>
+  </tbody></table>
+  <h2>Complete example</h2>
+<pre><code>$env:KEMVYRA_PASSWORD = "correct horse battery staple"
+kemvyra keygen --out keys --mode hybrid
+kemvyra keygen --out keys --type signing
+kemvyra encrypt --input report.pdf --output report.kvy --kem-pub keys/kem.pub --x25519-pub keys/x25519.pub --json
+kemvyra decrypt --input report.kvy --output report.out.pdf --kem-key keys/kem.key --x25519-key keys/x25519.key
+kemvyra sign --input report.pdf --output report.sig --signing-key keys/signing.key
+kemvyra verify --input report.pdf --signature report.sig --signing-pub keys/signing.pub
+kemvyra inspect --input report.kvy</code></pre>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

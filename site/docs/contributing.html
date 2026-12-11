@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contributing - KEMVYRA</title>
+  <meta name="description" content="How to contribute to KEMVYRA: issues, pull requests, code standards, testing expectations and review checklist.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/contributing.html">
+  <meta property="og:title" content="Contributing to KEMVYRA"><meta property="og:type" content="article"><meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/contributing.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="index.html" aria-current="page">Documentation</a><a href="security.html">Security</a><a href="faq.html">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>Contributing</h1>
+  <p>KEMVYRA is a post-quantum cryptography toolkit: correctness and security come before style.</p>
+  <h2>Ground rules</h2>
+  <ul>
+    <li>Security first, correctness second, clarity third.</li>
+    <li>No custom cryptography - use vetted primitives; algorithm changes need a documented reason.</li>
+    <li>No fabricated results: never claim a test, benchmark or review passed without showing the output.</li>
+    <li>No secrets in commits - only synthetic fixtures.</li>
+  </ul>
+  <h2>Workflow</h2>
+  <ol>
+    <li>Open an issue describing the problem before a large change.</li>
+    <li>Fork the repository and create a topic branch.</li>
+    <li>Implement with tests (test-first for parsers and security-critical code).</li>
+    <li>Run <code>cargo fmt --all -- --check</code>, <code>cargo clippy --workspace --all-targets -- -D warnings</code> and <code>cargo test --workspace</code>.</li>
+    <li>Open a pull request with a clear description.</li>
+  </ol>
+  <h2>Commit convention</h2>
+  <p><code>type(scope): summary</code> - for example <code>fix(encryption): reject reordered chunks</code> or <code>docs(security): document hybrid KDF assumptions</code>.</p>
+  <h2>Code standards</h2>
+  <ul>
+    <li>Idiomatic Rust; no <code>unwrap</code>/<code>expect</code> on untrusted input; no panics in library paths.</li>
+    <li><code>unsafe</code> only with a <code>// SAFETY:</code> comment; only the FFI crate is expected to contain any.</li>
+    <li>Document public items; zeroize secrets where practical.</li>
+    <li>No new dependency without a documented reason.</li>
+  </ul>
+  <h2>Review checklist</h2>
+  <ul>
+    <li>No secrets or sensitive data logged.</li>
+    <li>Error paths do not leak key material or accept malformed structures.</li>
+    <li>Nonce/key separation stays unique per message and chunk.</li>
+    <li>The FFI boundary cannot unwind into C; allocation/free pairs documented.</li>
+    <li>Tests executed and reported; documentation updated.</li>
+  </ul>
+  <h2>Security reports</h2>
+  <p>Do not open a public issue for a vulnerability. Use the repository's private security advisory form or contact the maintainers privately (see <code>SECURITY.md</code>).</p>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

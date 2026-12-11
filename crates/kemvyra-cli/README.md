@@ -1,7 +1,7 @@
 # kemvyra-cli
 
 The `kemvyra` command-line interface for the
-[KEMVYRA](https://github.com/BTF-Kabir-2020/KEMVYRA) post-quantum cryptography
+[KEMVYRA](https://github.com/Ghourchiani/KEMVYRA) post-quantum cryptography
 toolkit.
 
 Eight subcommands: `version`, `keygen`, `encrypt`, `decrypt`, `sign`, `verify`,

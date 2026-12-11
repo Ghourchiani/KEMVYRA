@@ -1,6 +1,6 @@
 # kemvyra-ffi
 
-C ABI for [KEMVYRA](https://github.com/BTF-Kabir-2020/KEMVYRA): ML-KEM-768,
+C ABI for [KEMVYRA](https://github.com/Ghourchiani/KEMVYRA): ML-KEM-768,
 ML-DSA-65 and authenticated `.kvy` envelope encryption across a stable `extern
 "C"` boundary.
 

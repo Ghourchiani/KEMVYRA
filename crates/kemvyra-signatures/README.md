@@ -1,7 +1,7 @@
 # kemvyra-signatures
 
 ML-DSA-65 (FIPS 204) digital signatures for
-[KEMVYRA](https://github.com/BTF-Kabir-2020/KEMVYRA), plus a small `KSIG` detached
+[KEMVYRA](https://github.com/Ghourchiani/KEMVYRA), plus a small `KSIG` detached
 signature file container.
 
 The signature primitive is the RustCrypto `ml-dsa 0.1` implementation. Signing

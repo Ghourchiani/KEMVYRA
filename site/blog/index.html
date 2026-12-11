@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog - KEMVYRA</title>
+  <meta name="description" content="KEMVYRA articles: introducing the project, its architecture, and post-quantum cryptography for IoT.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/blog/">
+  <meta property="og:title" content="KEMVYRA Blog"><meta property="og:type" content="website"><meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/blog/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+  <link rel="alternate" type="application/rss+xml" title="KEMVYRA Blog" href="rss.xml">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="../docs/index.html">Documentation</a><a href="../docs/security.html">Security</a><a href="../docs/faq.html">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>Blog</h1>
+  <p class="lead">Technical notes about KEMVYRA and post-quantum cryptography. The full articles live in the repository under <code>docs/blog/</code>.</p>
+  <div class="grid">
+    <article class="card">
+      <h3><a href="https://github.com/Ghourchiani/KEMVYRA/blob/main/docs/blog/01-introducing-kemvyra.md">Introducing KEMVYRA</a></h3>
+      <p>Why post-quantum cryptography matters and what problem KEMVYRA targets: the composition layer around vetted PQC primitives.</p>
+    </article>
+    <article class="card">
+      <h3><a href="https://github.com/Ghourchiani/KEMVYRA/blob/main/docs/blog/02-kemvyra-architecture.md">Inside KEMVYRA: architecture</a></h3>
+      <p>How the eight crates fit together: ML-KEM-768, ML-DSA-65, the hybrid combiner, the streaming envelope and the FFI boundary.</p>
+    </article>
+    <article class="card">
+      <h3><a href="https://github.com/Ghourchiani/KEMVYRA/blob/main/docs/blog/03-post-quantum-cryptography-and-iot.md">PQC and IoT: the long road to embedded systems</a></h3>
+      <p>What embedded PQC would require - explicitly a research direction: IoT integration is not implemented in KEMVYRA.</p>
+    </article>
+  </div>
+  <p><a href="rss.xml">RSS feed</a></p>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="../docs/index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

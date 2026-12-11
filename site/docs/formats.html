@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Formats - KEMVYRA</title>
+  <meta name="description" content="KEMVYRA binary formats: the KVY1 .kvy envelope, KKEY key files and KSIG signature containers, as implemented.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/formats.html">
+  <meta property="og:title" content="KEMVYRA File Formats"><meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/formats.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="index.html" aria-current="page">Documentation</a><a href="security.html">Security</a><a href="faq.html">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>Cryptographic Formats</h1>
+  <p>Three KEMVYRA-defined binary formats. All integers are big-endian, all formats are versioned, and parsers reject unknown versions or algorithms explicitly.</p>
+
+  <h2><code>.kvy</code> envelope (<code>KVY1</code>)</h2>
+<pre><code>magic        [4]  "KVY1"
+version      u8   1
+suite        u8   1 = pqc, 2 = hybrid
+flags        u8   0
+reserved     u8   0
+kem_ct_len   u32 ; kem_ct [kem_ct_len]
+eph_len      u32 ; eph    [eph_len]      (0 for pqc, 32 for hybrid)
+salt_len     u32 ; salt   [salt_len]      (16..64)
+wrap_nonce   [12]
+chunk_count  u64
+chunk_size   u32                         (4096..16777216)
+reserved2    u32  0
+digest       [32]                        SHA-256 of every preceding header byte
+wrapped_len  u32 ; wrapped_fek [wrapped_len]   (48 = 32-byte key + 16-byte tag)</code></pre>
+  <p>Each chunk: <code>index u64</code>, <code>plaintext_len u32</code>, <code>nonce [12]</code>, <code>ciphertext_len u32</code>, ciphertext (plaintext + 16-byte tag). Final <code>KVYF</code> record: chunk count, header digest, nonce, tag length, tag.</p>
+  <p>Properties: truncation, reordering, duplication and header substitution are detected; every length is bounded before allocation; a failed decryption leaves no partial output file.</p>
+
+  <h2><code>KKEY</code> key file</h2>
+<pre><code>magic        [4]  "KKEY"
+version      u8   1
+kind         u8   key kind id
+protection   u8   0 = none, 1 = Argon2id
+reserved     u8   0
+[Argon2id]   salt [16], m_kib u32, t u32, p u32, nonce [12]
+payload_len  u32 ; payload [payload_len]
+digest       [32] SHA-256 of every preceding byte</code></pre>
+  <p>Public keys must be unprotected; secret keys may be raw or sealed. Argon2id parameters are validated on read (m_kib 8..1048576, t 1..64, p 1..16) before use. Secret files get mode 0600 on Unix; Windows ACLs are not modified.</p>
+
+  <h2><code>KSIG</code> signature file</h2>
+<pre><code>magic     [4]  "KSIG"
+version   u8   1
+alg       u8   1 = ML-DSA-65
+sig_len   u32 ; sig [sig_len]   (3309)
+digest    [32] SHA-256 of every preceding byte</code></pre>
+
+  <h2>Compatibility rules</h2>
+  <ul>
+    <li>Unknown version returns <code>UnsupportedVersion</code>; unknown algorithm/suite returns <code>UnsupportedAlgorithm</code>.</li>
+    <li>No format is reinterpreted in place: a change is a new version with a documented layout.</li>
+    <li><code>inspect</code> reads headers only - it does not authenticate or decrypt.</li>
+    <li>The C ABI version (<code>KEMVYRA_FFI_VERSION 1</code>) and the format versions are independent contracts.</li>
+  </ul>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

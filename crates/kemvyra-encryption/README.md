@@ -1,7 +1,7 @@
 # kemvyra-encryption
 
 Authenticated `.kvy` envelope encryption and streaming for
-[KEMVYRA](https://github.com/BTF-Kabir-2020/KEMVYRA).
+[KEMVYRA](https://github.com/Ghourchiani/KEMVYRA).
 
 A `.kvy` file is a versioned, self-describing envelope: a KEM (ML-KEM-768, or
 the experimental X25519 + ML-KEM-768 hybrid) establishes a secret, HKDF-SHA-256

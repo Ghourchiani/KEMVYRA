@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture - KEMVYRA</title>
+  <meta name="description" content="KEMVYRA workspace architecture: eight crates, their responsibilities, dependency direction, feature flags and data flows.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/architecture.html">
+  <meta property="og:title" content="KEMVYRA Architecture"><meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/architecture.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="index.html">Documentation</a><a href="architecture.html" aria-current="page">Architecture</a><a href="security.html">Security</a><a href="faq.html">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>Architecture</h1>
+  <p class="lead">One Cargo workspace, eight crates, one direction of dependency.</p>
+
+  <h2>Crates and responsibilities</h2>
+  <table>
+    <thead><tr><th>Crate</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td><code>kemvyra-core</code></td><td>Algorithm, mode and key-kind identifiers; byte sizes; <code>Error</code>/<code>Result</code>; <code>EnvelopeConfig</code>; version constants. No cryptographic implementation.</td></tr>
+      <tr><td><code>kemvyra-kem</code></td><td>ML-KEM-768, X25519 (all-zero rejection), and the hybrid X25519 + ML-KEM-768 combiner.</td></tr>
+      <tr><td><code>kemvyra-signatures</code></td><td>ML-DSA-65 and the <code>KSIG</code> detached signature container with file helpers.</td></tr>
+      <tr><td><code>kemvyra-encryption</code></td><td>AES-256-GCM and HKDF helpers, the <code>.kvy</code> header, chunked streaming encryption, atomic file helpers.</td></tr>
+      <tr><td><code>kemvyra-keystore</code></td><td><code>KKEY</code> key files with optional Argon2id + AES-256-GCM protection.</td></tr>
+      <tr><td><code>kemvyra-ffi</code></td><td>The C ABI (<code>cdylib</code> + <code>staticlib</code>) - the only crate with <code>unsafe</code>.</td></tr>
+      <tr><td><code>kemvyra-cli</code></td><td>The <code>kemvyra</code> binary: eight commands, JSON output, exit codes.</td></tr>
+      <tr><td><code>kemvyra</code></td><td>Facade re-exporting the others behind Cargo features.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Dependency direction</h2>
+<pre><code>kemvyra-cli        kemvyra-ffi              kemvyra (facade)
+    |                  |                    |    |    |    |
+    +--> kemvyra-encryption --> kemvyra-kem  |    |    |    +--> kemvyra-keystore
+    +--> kemvyra-signatures -----------------+    |    +--------> kemvyra-signatures
+    +--> kemvyra-keystore ------------------------+-------------> kemvyra-kem
+              all of the above ------------------------------> kemvyra-core</code></pre>
+  <p>There are no cycles: <code>kemvyra-core</code> depends on no workspace crate, and the facade depends on all.</p>
+
+  <h2>Feature flags (facade)</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Enables</th></tr></thead>
+    <tbody>
+      <tr><td><code>kem</code></td><td><code>kemvyra-kem</code></td></tr>
+      <tr><td><code>signatures</code></td><td><code>kemvyra-signatures</code></td></tr>
+      <tr><td><code>encryption</code></td><td><code>kemvyra-encryption</code></td></tr>
+      <tr><td><code>keystore</code></td><td><code>kemvyra-keystore</code></td></tr>
+      <tr><td><code>full</code></td><td>all of the above</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Data flows</h2>
+  <h3>File encryption (<code>.kvy</code>)</h3>
+  <ol>
+    <li>Recipient public material is validated (<code>RecipientPublic</code>).</li>
+    <li>KEM encapsulation produces a shared secret (ML-KEM, or hybrid).</li>
+    <li>HKDF derives the FEK wrap key; AES-256-GCM wraps a random 32-byte FEK.</li>
+    <li>The payload streams in chunks; each chunk uses a key derived from the FEK and its index, a random nonce, and AAD binding the header digest, index, count and length.</li>
+    <li>A final record authenticates the chunk count and header digest; the output is renamed into place only on success.</li>
+  </ol>
+  <h3>Signatures</h3>
+  <p>ML-DSA-65 over the raw message; <code>KSIG</code> wraps the signature with a SHA-256 digest for corruption detection.</p>
+  <h3>FFI boundary</h3>
+  <p>Rust allocates output buffers and C frees them exactly once with <code>kemvyra_free_buffer</code>. Inputs are borrowed for the call. Every entry point validates pointers and lengths and catches panics.</p>
+
+  <h2>Design principles</h2>
+  <ul>
+    <li>Versioned, deterministic binary formats; every parser bounds lengths before allocating.</li>
+    <li>No custom cryptography - primitives come from RustCrypto and dalek.</li>
+    <li>Secrets in zeroizing containers where practical; zeroization is best-effort.</li>
+    <li><code>unsafe</code> only at the C boundary.</li>
+  </ul>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

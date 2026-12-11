@@ -1,6 +1,6 @@
 # kemvyra-kem
 
-Key establishment for [KEMVYRA](https://github.com/BTF-Kabir-2020/KEMVYRA):
+Key establishment for [KEMVYRA](https://github.com/Ghourchiani/KEMVYRA):
 ML-KEM-768 (FIPS 203), X25519 (RFC 7748) and an experimental X25519 + ML-KEM-768
 hybrid with an HKDF-SHA-256 combiner.
 

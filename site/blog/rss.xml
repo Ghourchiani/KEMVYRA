@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>KEMVYRA Blog</title>
+    <link>https://ghourchiani.github.io/KEMVYRA/blog/</link>
+    <description>Technical notes about KEMVYRA and post-quantum cryptography.</description>
+    <item>
+      <title>Introducing KEMVYRA</title>
+      <link>https://github.com/Ghourchiani/KEMVYRA/blob/main/docs/blog/01-introducing-kemvyra.md</link>
+      <guid>https://github.com/Ghourchiani/KEMVYRA/blob/main/docs/blog/01-introducing-kemvyra.md</guid>
+      <description>Why post-quantum cryptography matters and what problem KEMVYRA targets.</description>
+    </item>
+    <item>
+      <title>Inside KEMVYRA: architecture</title>
+      <link>https://github.com/Ghourchiani/KEMVYRA/blob/main/docs/blog/02-kemvyra-architecture.md</link>
+      <guid>https://github.com/Ghourchiani/KEMVYRA/blob/main/docs/blog/02-kemvyra-architecture.md</guid>
+      <description>The eight crates, the hybrid combiner and the streaming envelope.</description>
+    </item>
+    <item>
+      <title>PQC and IoT: the long road to embedded systems</title>
+      <link>https://github.com/Ghourchiani/KEMVYRA/blob/main/docs/blog/03-post-quantum-cryptography-and-iot.md</link>
+      <guid>https://github.com/Ghourchiani/KEMVYRA/blob/main/docs/blog/03-post-quantum-cryptography-and-iot.md</guid>
+      <description>Embedded PQC requirements. IoT integration is not implemented.</description>
+    </item>
+  </channel>
+</rss>

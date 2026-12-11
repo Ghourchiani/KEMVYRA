@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarks - KEMVYRA</title>
+  <meta name="description" content="KEMVRA Criterion benchmark methodology, recorded results and measurement limitations.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/benchmarks.html">
+  <meta property="og:title" content="KEMVYRA Benchmarks"><meta property="og:type" content="article"><meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/benchmarks.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="index.html" aria-current="page">Documentation</a><a href="security.html">Security</a><a href="faq.html">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>Benchmarks</h1>
+  <p>Criterion (<code>0.5.1</code>) is the authoritative source: 3 s warm-up, 100 samples (10 for 100 MiB envelopes), reported as [lower median upper] with throughput where meaningful. The full tables with environment and measurement limitations live in <code>BENCHMARKS.md</code> in the repository.</p>
+  <h2>Recorded medians (one machine, one run)</h2>
+  <table>
+    <thead><tr><th>Operation</th><th>Median</th></tr></thead>
+    <tbody>
+      <tr><td>ML-KEM-768 keygen / encapsulate / decapsulate</td><td>32.2 / 33.1 / 46.4 us</td></tr>
+      <tr><td>X25519 agreement</td><td>66.4 us</td></tr>
+      <tr><td>Hybrid encapsulate / decapsulate</td><td>122.6 / 163.4 us</td></tr>
+      <tr><td>ML-DSA-65 keygen / sign 1 KiB / verify 1 KiB</td><td>344.8 / 628.9 / 252.7 us</td></tr>
+      <tr><td>HKDF derive</td><td>432 ns</td></tr>
+      <tr><td>AES-256-GCM seal / open 1 KiB</td><td>1.09 / 1.25 us</td></tr>
+      <tr><td>.kvy PQC encrypt / decrypt 1 MiB</td><td>1.64 / 1.95 ms</td></tr>
+      <tr><td>.kvy PQC encrypt / decrypt 100 MiB</td><td>153.7 / 188.3 ms</td></tr>
+    </tbody>
+  </table>
+  <h2>Measurement limitations</h2>
+  <ul>
+    <li>Single machine, single run - not portable across CPUs, OSes or container runtimes.</li>
+    <li>Container runs are virtualized and differ from host runs; compare only within one recorded run.</li>
+    <li>100 MiB envelope benches use 10 samples, so intervals are wider.</li>
+    <li>Wall-clock includes allocator, scheduler and OS noise; no CPU pinning or frequency control.</li>
+    <li>Numbers are for the optimized <code>bench</code> profile; debug builds are not representative.</li>
+  </ul>
+  <p>These are measurements, not performance claims. Reproduce with <code>cargo bench --workspace</code>.</p>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

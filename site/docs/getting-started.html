@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started - KEMVYRA</title>
+  <meta name="description" content="Install, build and test KEMVYRA: Rust requirements, cargo commands, examples and Docker profiles.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/docs/getting-started.html">
+  <meta property="og:title" content="Getting Started with KEMVYRA"><meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/docs/getting-started.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt=""> KEMVYRA</a>
+  <nav><a href="../index.html">Home</a><a href="index.html" aria-current="page">Documentation</a><a href="security.html">Security</a><a href="faq.html">FAQ</a><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a><button class="icon" data-theme-toggle type="button">Light</button></nav>
+</div></header>
+<main>
+  <h1>Getting Started</h1>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li><strong>Rust 1.88 or newer</strong> (install via <a href="https://rustup.rs">rustup</a>). The workspace declares MSRV 1.88 - verified with a 1.88 toolchain - and pins 1.98.1 in <code>rust-toolchain.toml</code>.</li>
+    <li>A C compiler only for the C FFI example.</li>
+    <li>Optional: Docker Desktop for the containerized profiles.</li>
+  </ul>
+
+  <h2>Clone and build</h2>
+<pre><code>git clone https://github.com/Ghourchiani/KEMVYRA.git
+cd KEMVYRA
+cargo check --workspace --all-targets
+cargo test --workspace
+cargo build --release</code></pre>
+  <p>The binary is <code>target/release/kemvyra</code> (<code>kemvyra.exe</code> on Windows).</p>
+
+  <h2>Quality gate</h2>
+<pre><code>cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps</code></pre>
+
+  <h2>Run the examples</h2>
+<pre><code>cargo run -p kemvyra --example file_encryption
+cargo run -p kemvyra --example hybrid_roundtrip
+cargo run -p kemvyra --example sign_verify</code></pre>
+
+  <h2>First CLI steps</h2>
+<pre><code>kemvyra version
+kemvyra keygen --out keys --mode hybrid
+kemvyra encrypt --input report.pdf --output report.kvy --kem-pub keys/kem.pub --x25519-pub keys/x25519.pub
+kemvyra decrypt --input report.kvy --output report.pdf --kem-key keys/kem.key --x25519-key keys/x25519.key</code></pre>
+  <p>See the <a href="cli.html">CLI guide</a> for all commands.</p>
+
+  <h2>Docker profiles (optional)</h2>
+<pre><code>docker compose run --rm dev cargo check --workspace
+docker compose run --rm test
+docker compose run --rm ffi
+docker compose run --rm security
+docker compose run --rm docs
+docker compose run --rm benchmark
+docker compose run --rm fuzz
+docker compose run --rm dev bash</code></pre>
+
+  <h2>Use it as a dependency</h2>
+  <p>The crates are not on crates.io yet; use a path dependency:</p>
+<pre><code>[dependencies]
+kemvyra = { path = "../KEMVYRA/crates/kemvyra", features = ["full"] }</code></pre>
+  <p>Then <code>use kemvyra::prelude::*;</code>. The prelude re-exports a <code>Result</code> alias, so write <code>std::result::Result</code> in <code>fn main()</code> when both are in scope.</p>
+
+  <h2>Troubleshooting</h2>
+  <ul>
+    <li><strong>Wrong toolchain?</strong> <code>rustup show</code> - 1.98.1 is pinned; 1.88 also builds.</li>
+    <li><strong>C example link error?</strong> Use the <code>ffi</code> Docker profile or see the <a href="ffi.html">FFI guide</a>.</li>
+    <li><strong>Docker daemon not running?</strong> Start Docker Desktop first.</li>
+  </ul>
+</main>
+<footer class="site"><div class="inner"><span>KEMVYRA v0.1.0</span><span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="index.html">Docs</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

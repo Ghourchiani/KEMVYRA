@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KEMVYRA - Rust-native Post-Quantum Cryptography Toolkit</title>
+  <meta name="description" content="KEMVYRA is an experimental Rust-native post-quantum cryptography toolkit: ML-KEM-768, ML-DSA-65, X25519 hybrid key exchange, and authenticated file encryption.">
+  <link rel="canonical" href="https://ghourchiani.github.io/KEMVYRA/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KEMVYRA - Rust-native Post-Quantum Cryptography Toolkit">
+  <meta property="og:description" content="ML-KEM-768, ML-DSA-65, X25519 hybrid key exchange, and authenticated .kvy file encryption in one Rust workspace.">
+  <meta property="og:url" content="https://ghourchiani.github.io/KEMVYRA/">
+  <meta property="og:image" content="https://ghourchiani.github.io/KEMVYRA/assets/favicon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="KEMVYRA - Post-Quantum Cryptography Toolkit">
+  <meta name="twitter:description" content="Experimental Rust-native PQC toolkit: ML-KEM-768, ML-DSA-65, hybrid X25519 + ML-KEM-768.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt=""> KEMVYRA</a>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="docs/index.html">Documentation</a>
+      <a href="docs/architecture.html">Architecture</a>
+      <a href="docs/security.html">Security</a>
+      <a href="docs/faq.html">FAQ</a>
+      <a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a>
+      <button class="icon" data-theme-toggle type="button" aria-label="Toggle color theme">Light</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <span class="badge">v0.1.0</span>
+    <span class="badge warn">Experimental - not production-ready</span>
+    <h1>KEMVYRA</h1>
+    <p class="lead">A Rust-native Post-Quantum Cryptography toolkit - preparing classical software for the post-quantum transition with standardized algorithms, a documented hybrid exchange, and authenticated file encryption.</p>
+    <p>
+      <a href="docs/getting-started.html">Get started</a> ·
+      <a href="docs/index.html">Documentation</a> ·
+      <a href="https://github.com/Ghourchiani/KEMVYRA/releases/tag/v0.1.0">Release v0.1.0</a> ·
+      <a href="https://github.com/Ghourchiani/KEMVYRA/wiki">Wiki</a>
+    </p>
+  </section>
+
+  <div class="notice">
+    <strong>Experimental software.</strong> KEMVYRA v0.1.0 has not undergone a complete independent cryptographic security audit. Do not rely on it as the sole protection for production-critical or highly sensitive data. The hybrid construction is KEMVYRA-defined and experimental.
+  </div>
+
+  <h2>What it is</h2>
+  <div class="grid">
+    <div class="card"><h3>Post-Quantum KEM</h3><p>ML-KEM-768 (FIPS 203) key encapsulation through the RustCrypto <code>ml-kem</code> implementation.</p></div>
+    <div class="card"><h3>PQ Signatures</h3><p>ML-DSA-65 (FIPS 204) with detached <code>KSIG</code> signature files and strict parsing.</p></div>
+    <div class="card"><h3>Hybrid Exchange</h3><p>X25519 + ML-KEM-768 combined with HKDF-SHA-256, transcript-bound. Experimental.</p></div>
+    <div class="card"><h3>File Encryption</h3><p>Streaming <code>.kvy</code> envelopes: AES-256-GCM per chunk, truncation and reordering detection, atomic writes.</p></div>
+    <div class="card"><h3>Key Management</h3><p><code>KKEY</code> key files with optional Argon2id + AES-256-GCM password protection.</p></div>
+    <div class="card"><h3>Rust API, CLI, C ABI</h3><p>Eight crates, a facade with feature flags, a <code>kemvyra</code> binary, and a frozen v1 C ABI.</p></div>
+  </div>
+
+  <h2>Algorithms</h2>
+  <table>
+    <thead><tr><th>Purpose</th><th>Algorithm</th><th>Standard</th></tr></thead>
+    <tbody>
+      <tr><td>Key encapsulation</td><td>ML-KEM-768</td><td>FIPS 203</td></tr>
+      <tr><td>Signatures</td><td>ML-DSA-65</td><td>FIPS 204</td></tr>
+      <tr><td>Classical agreement</td><td>X25519</td><td>RFC 7748</td></tr>
+      <tr><td>Hybrid KEM</td><td>X25519 + ML-KEM-768</td><td>KEMVYRA-defined, experimental</td></tr>
+      <tr><td>KDF / AEAD</td><td>HKDF-SHA-256 / AES-256-GCM</td><td>RFC 5869 / SP 800-38D</td></tr>
+      <tr><td>Password KDF</td><td>Argon2id</td><td>RFC 9106</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Install</h2>
+  <p>Not published to crates.io yet. Use it from source:</p>
+<pre><code>git clone https://github.com/Ghourchiani/KEMVYRA.git
+cd KEMVYRA
+cargo build --release
+cargo test --workspace</code></pre>
+  <p class="small">Requires Rust 1.88 or newer (MSRV verified); the pinned toolchain is 1.98.1.</p>
+
+  <h2>Honest status</h2>
+  <ul>
+    <li>v1 scope is implemented and frozen; 81 automated tests pass.</li>
+    <li>No independent cryptographic audit; the hybrid combiner needs external review.</li>
+    <li>Official ML-KEM/ML-DSA KAT coverage and differential testing are incomplete.</li>
+    <li>No FIPS validation is claimed.</li>
+    <li>Embedded/IoT support is a documented future direction, not an implemented capability.</li>
+  </ul>
+  <p>Read <a href="docs/security.html">Security and Limitations</a> before trusting it with anything.</p>
+</main>
+<footer class="site"><div class="inner">
+  <span>KEMVYRA v0.1.0 - MIT OR Apache-2.0</span>
+  <span><a href="https://github.com/Ghourchiani/KEMVYRA">GitHub</a> · <a href="https://github.com/Ghourchiani/KEMVYRA/wiki">Wiki</a> · <a href="https://github.com/Ghourchiani/KEMVYRA/releases">Releases</a> · <a href="docs/index.html">Docs</a></span>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
