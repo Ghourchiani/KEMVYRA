@@ -148,7 +148,7 @@ fn seal(key: &[u8; 32], nonce: &[u8; NONCE_LEN], aad: &[u8], plaintext: &[u8]) -
         Aes256Gcm::new_from_slice(key).map_err(|_| Error::Crypto("invalid KEK length".into()))?;
     cipher
         .encrypt(
-            Nonce::from_slice(nonce),
+            &Nonce::from(*nonce),
             Payload {
                 msg: plaintext,
                 aad,
@@ -162,7 +162,7 @@ fn open(key: &[u8; 32], nonce: &[u8; NONCE_LEN], aad: &[u8], ciphertext: &[u8]) 
         Aes256Gcm::new_from_slice(key).map_err(|_| Error::Crypto("invalid KEK length".into()))?;
     cipher
         .decrypt(
-            Nonce::from_slice(nonce),
+            &Nonce::from(*nonce),
             Payload {
                 msg: ciphertext,
                 aad,
