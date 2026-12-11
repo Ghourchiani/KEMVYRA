@@ -291,6 +291,14 @@ and gateway use - see `ROADMAP.md` and the eight design documents under
 `docs/` (`FUTURE_ARCHITECTURE.md` is the entry point). The IoT/embedded path is
 documentation only and outside v1.
 
+## Author and maintainer
+
+Created and maintained by **Pouya Ghourchiani**.
+
+- Website: https://ghourchiani.ir/
+- KEMVYRA project page: https://ghourchiani.ir/projects/kemvyra
+- Technical article: https://ghourchiani.ir/blog/kemvyra-rust-pqc-toolkit
+- GitHub: https://github.com/Ghourchiani
 ## Contributing
 
 See `CONTRIBUTING.md`. Reviews, test vectors, cryptographic feedback and
