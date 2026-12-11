@@ -1,0 +1,7 @@
+[toolchain]
+# Pinned dated nightly: `cargo fuzz` needs `-Zsanitizer=address`, which only
+# nightly accepts, and an undated `nightly` would silently change over time.
+# Keep in sync with the Dockerfile `fuzz` stage and .github/workflows/fuzz.yml.
+channel = "nightly-2026-12-08"
+components = ["rust-src", "llvm-tools-preview"]
+profile = "minimal"

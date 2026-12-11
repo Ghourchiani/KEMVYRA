@@ -1,0 +1,36 @@
+[package]
+name = "kemvyra-signatures"
+description = "ML-DSA-65 (FIPS 204) signatures for KEMVYRA"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+kemvyra-core.workspace = true
+ml-dsa.workspace = true
+zeroize.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+
+[dev-dependencies]
+hex.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "signatures"
+harness = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"

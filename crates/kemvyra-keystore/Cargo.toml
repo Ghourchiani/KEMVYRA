@@ -1,0 +1,33 @@
+[package]
+name = "kemvyra-keystore"
+description = "Versioned key files with optional Argon2id + AES-256-GCM protection for KEMVYRA"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+kemvyra-core.workspace = true
+aes-gcm.workspace = true
+argon2.workspace = true
+sha2.workspace = true
+zeroize.workspace = true
+getrandom.workspace = true
+tempfile.workspace = true
+
+[dev-dependencies]
+hex.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"

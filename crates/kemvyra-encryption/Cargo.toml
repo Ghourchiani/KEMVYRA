@@ -1,0 +1,40 @@
+[package]
+name = "kemvyra-encryption"
+description = "Authenticated .kvy envelope encryption and streaming for KEMVYRA"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+kemvyra-core.workspace = true
+kemvyra-kem.workspace = true
+aes-gcm.workspace = true
+hkdf.workspace = true
+sha2.workspace = true
+zeroize.workspace = true
+getrandom.workspace = true
+tempfile.workspace = true
+
+[dev-dependencies]
+hex.workspace = true
+proptest.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "envelope"
+harness = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"

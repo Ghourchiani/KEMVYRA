@@ -1,0 +1,52 @@
+[package]
+name = "kemvyra-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+# Detach from the parent workspace; `exclude = ["fuzz"]` in the root manifest
+# keeps `cargo test --workspace` from trying to build the fuzz targets.
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.kemvyra-core]
+path = "../crates/kemvyra-core"
+
+[dependencies.kemvyra-kem]
+path = "../crates/kemvyra-kem"
+
+[dependencies.kemvyra-encryption]
+path = "../crates/kemvyra-encryption"
+
+[dependencies.kemvyra-signatures]
+path = "../crates/kemvyra-signatures"
+
+[dependencies.zeroize]
+version = "1.8.1"
+features = ["derive"]
+
+[[bin]]
+name = "inspect_envelope"
+path = "fuzz_targets/inspect_envelope.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decrypt_envelope"
+path = "fuzz_targets/decrypt_envelope.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "verify_signature"
+path = "fuzz_targets/verify_signature.rs"
+test = false
+doc = false
+bench = false

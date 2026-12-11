@@ -1,0 +1,40 @@
+[package]
+name = "kemvyra"
+description = "Post-quantum cryptography toolkit: ML-KEM, hybrid X25519+ML-KEM, ML-DSA signatures and authenticated .kvy file encryption"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+default = ["kem", "signatures", "encryption", "keystore"]
+full = ["kem", "signatures", "encryption", "keystore"]
+kem = ["dep:kemvyra-kem"]
+signatures = ["dep:kemvyra-signatures"]
+encryption = ["dep:kemvyra-encryption"]
+keystore = ["dep:kemvyra-keystore"]
+
+[dependencies]
+kemvyra-core.workspace = true
+kemvyra-kem = { workspace = true, optional = true }
+kemvyra-signatures = { workspace = true, optional = true }
+kemvyra-encryption = { workspace = true, optional = true }
+kemvyra-keystore = { workspace = true, optional = true }
+
+[dev-dependencies]
+zeroize.workspace = true
+tempfile.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"

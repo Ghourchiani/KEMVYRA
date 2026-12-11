@@ -1,0 +1,24 @@
+{
+  "name": "kemvyra-dev",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "target": "dev"
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "remoteUser": "dev",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "vadimcn.vscode-lldb"
+      ]
+    }
+  },
+  "mounts": [
+    "source=kemvyra-cargo-registry,target=/home/dev/.cargo/registry,type=volume",
+    "source=kemvyra-target,target=/home/dev/target,type=volume"
+  ],
+  "postCreateCommand": "cargo check --workspace"
+}

@@ -1,0 +1,90 @@
+# KEMVYRA Compose profiles.
+#
+# Every profile reuses cached volumes for the Cargo registry and the target
+# directory so repeated runs are fast. The source tree is bind-mounted; no
+# secrets are written into images.
+#
+# Required commands (from the repository root):
+#   docker compose run --rm dev cargo check --workspace
+#   docker compose run --rm dev cargo test --workspace
+#   docker compose run --rm ffi
+#   docker compose run --rm security
+#   docker compose run --rm docs
+#   docker compose run --rm benchmark
+#   docker compose run --rm fuzz
+#   docker compose run --rm dev bash
+
+x-common: &common
+  build:
+    context: .
+    target: ${KEMVYRA_TARGET:-dev}
+  working_dir: /workspace
+  volumes:
+    - .:/workspace
+    - kemvyra-cargo-registry:/home/dev/.cargo/registry
+    - kemvyra-cargo-git:/home/dev/.cargo/git
+    - kemvyra-target:/home/dev/target
+
+services:
+  dev:
+    <<: *common
+    profiles: ["dev"]
+    build:
+      context: .
+      target: dev
+    tty: true
+    stdin_open: true
+    command: ["bash"]
+
+  test:
+    <<: *common
+    profiles: ["test"]
+    build:
+      context: .
+      target: dev
+    command: ["cargo", "test", "--workspace"]
+
+  ffi:
+    <<: *common
+    profiles: ["ffi"]
+    build:
+      context: .
+      target: dev
+    command: ["bash", "scripts/ffi-test.sh"]
+
+  fuzz:
+    <<: *common
+    profiles: ["fuzz"]
+    build:
+      context: .
+      target: fuzz
+    command: ["bash", "scripts/fuzz-smoke.sh"]
+
+  benchmark:
+    <<: *common
+    profiles: ["benchmark"]
+    build:
+      context: .
+      target: dev
+    command: ["cargo", "bench", "--workspace"]
+
+  security:
+    <<: *common
+    profiles: ["security"]
+    build:
+      context: .
+      target: security
+    command: ["bash", "-c", "cargo deny check && cargo audit"]
+
+  docs:
+    <<: *common
+    profiles: ["docs"]
+    build:
+      context: .
+      target: dev
+    command: ["cargo", "doc", "--workspace", "--no-deps"]
+
+volumes:
+  kemvyra-cargo-registry:
+  kemvyra-cargo-git:
+  kemvyra-target:

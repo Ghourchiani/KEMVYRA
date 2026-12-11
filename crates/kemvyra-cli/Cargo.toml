@@ -1,0 +1,40 @@
+[package]
+name = "kemvyra-cli"
+description = "Command-line interface for the KEMVYRA post-quantum cryptography toolkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "kemvyra"
+path = "src/main.rs"
+
+[dependencies]
+kemvyra-core.workspace = true
+kemvyra-kem.workspace = true
+kemvyra-signatures.workspace = true
+kemvyra-encryption.workspace = true
+kemvyra-keystore.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+hex.workspace = true
+sha2.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"

@@ -1,0 +1,29 @@
+name: ffi
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  c-abi:
+    name: C ABI build and example
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install C toolchain
+        run: sudo apt-get update && sudo apt-get install -y build-essential
+      - name: Build FFI library
+        run: cargo build --release -p kemvyra-ffi
+      - name: Compile and run C example
+        working-directory: examples/c
+        run: |
+          make
+          LD_LIBRARY_PATH="${{ github.workspace }}/target/release" ./kemvyra-example
+      - name: Rust-side FFI tests
+        run: cargo test -p kemvyra-ffi

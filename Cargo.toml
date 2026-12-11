@@ -1,0 +1,69 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/kemvyra-core",
+    "crates/kemvyra-kem",
+    "crates/kemvyra-signatures",
+    "crates/kemvyra-encryption",
+    "crates/kemvyra-keystore",
+    "crates/kemvyra",
+    "crates/kemvyra-ffi",
+    "crates/kemvyra-cli",
+]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+authors = ["KEMVYRA contributors"]
+repository = "https://github.com/BTF-Kabir-2020/KEMVYRA"
+homepage = "https://github.com/BTF-Kabir-2020/KEMVYRA"
+readme = "README.md"
+description = "Post-quantum cryptography engine: ML-KEM, hybrid X25519+ML-KEM, ML-DSA signatures, authenticated file encryption, CLI and C FFI."
+keywords = ["post-quantum", "cryptography", "ml-kem", "ml-dsa", "encryption"]
+categories = ["cryptography", "command-line-utilities"]
+
+[workspace.dependencies]
+# Internal crates
+kemvyra-core = { path = "crates/kemvyra-core", version = "0.1.0" }
+kemvyra-kem = { path = "crates/kemvyra-kem", version = "0.1.0" }
+kemvyra-signatures = { path = "crates/kemvyra-signatures", version = "0.1.0" }
+kemvyra-encryption = { path = "crates/kemvyra-encryption", version = "0.1.0" }
+kemvyra-keystore = { path = "crates/kemvyra-keystore", version = "0.1.0" }
+kemvyra-ffi = { path = "crates/kemvyra-ffi", version = "0.1.0" }
+
+# Cryptography (vetted implementations; see docs/DEPENDENCIES.md)
+ml-kem = { version = "0.3.7", features = ["getrandom", "zeroize"] }
+ml-dsa = { version = "0.1.3", features = ["getrandom", "zeroize"] }
+x25519-dalek = { version = "3.0.0", features = ["static_secrets", "getrandom", "zeroize"] }
+aes-gcm = { version = "0.10.3", features = ["aes", "alloc"] }
+hkdf = "0.12.4"
+sha2 = "0.10.9"
+argon2 = { version = "0.5.3", features = ["std"] }
+zeroize = { version = "1.9.2", features = ["derive"] }
+getrandom = "0.3.4"
+
+# CLI / serialization
+clap = { version = "4.6.10", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+hex = "0.4.3"
+thiserror = "2.0.21"
+
+# Testing / benchmarks
+criterion = { version = "0.5.1", features = ["html_reports"] }
+proptest = "1.12.0"
+tempfile = "3.27.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+# panic = "abort" is deliberately NOT set: the C FFI wraps entry points in
+# `catch_unwind`, which requires unwinding. See DECISIONS.md DEC-008.
+
+[profile.bench]
+lto = "thin"
+codegen-units = 1

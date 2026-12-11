@@ -1,0 +1,33 @@
+name: fuzz
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: fuzz smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # cargo-fuzz itself installs on stable. The fuzz targets do not: they
+      # need nightly for `-Zsanitizer=address`, and the exact nightly is pinned
+      # in fuzz/rust-toolchain.toml, which rustup applies inside fuzz/.
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install cargo-fuzz
+        run: cargo install cargo-fuzz --locked
+      # Prints the pinned nightly in the log so the toolchain used is visible.
+      - name: Show the pinned fuzz toolchain
+        working-directory: fuzz
+        run: rustup show active-toolchain
+      - name: Run each target briefly
+        working-directory: fuzz
+        run: |
+          cargo fuzz list
+          for target in $(cargo fuzz list); do
+            cargo fuzz run "$target" -- -runs=2000
+          done

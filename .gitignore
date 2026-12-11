@@ -1,0 +1,49 @@
+# Rust/Cargo
+/target/
+**/*.rs.bk
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+*.o
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+*.exe
+examples/c/kemvyra-example
+dist/
+build/
+
+# Docker / local
+.env
+.env.*
+!.env.example
+
+# Secrets (never commit)
+**/*.pem
+**/*.key
+**/*.kvy
+!tests/fixtures/**/*.kvy
+
+# Fuzz
+fuzz/artifacts/
+fuzz/corpus/
+
+# Bench artifacts (keep docs/results committed intentionally)
+criterion/
+
+# Misc
+*.log
+.venv/
+node_modules/

@@ -1,0 +1,12 @@
+target
+**/target
+.git
+.github
+fuzz/target
+fuzz/corpus
+fuzz/artifacts
+*.kvy
+*.key
+*.pub
+*.sig
+.DS_Store

@@ -1,0 +1,31 @@
+name: release-build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# This workflow only builds release artifacts and verifies they exist.
+# It does NOT tag, publish, push to a registry, or create a release. Those are
+# separate, operator-approved actions.
+
+jobs:
+  build:
+    name: build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --workspace
+      - name: Verify artifacts
+        shell: bash
+        run: |
+          ls -la target/release/kemvyra* || true
+          ls -la target/release/libkemvyra_ffi.* || true
+          ls -la target/release/kemvyra_ffi.dll || true
