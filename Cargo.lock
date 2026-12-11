@@ -802,7 +802,7 @@ dependencies = [
 
 [[package]]
 name = "kemvyra"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "kemvyra-core",
  "kemvyra-encryption",
@@ -815,7 +815,7 @@ dependencies = [
 
 [[package]]
 name = "kemvyra-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "hex",
@@ -832,7 +832,7 @@ dependencies = [
 
 [[package]]
 name = "kemvyra-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "thiserror",
  "zeroize",
@@ -840,7 +840,7 @@ dependencies = [
 
 [[package]]
 name = "kemvyra-encryption"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aes-gcm",
  "criterion",
@@ -857,7 +857,7 @@ dependencies = [
 
 [[package]]
 name = "kemvyra-ffi"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "kemvyra-core",
  "kemvyra-encryption",
@@ -869,7 +869,7 @@ dependencies = [
 
 [[package]]
 name = "kemvyra-kem"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "criterion",
  "hex",
@@ -883,7 +883,7 @@ dependencies = [
 
 [[package]]
 name = "kemvyra-keystore"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -897,7 +897,7 @@ dependencies = [
 
 [[package]]
 name = "kemvyra-signatures"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "criterion",
  "hex",

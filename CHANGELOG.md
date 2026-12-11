@@ -10,6 +10,13 @@ once releases are defined.
 
 Nothing yet.
 
+## [0.1.1] - 2026-12-11
+
+### Changed
+- Dependency migration: aes-gcm 0.11.1, hkdf 0.13.0, sha2 0.11.3. No public API change.
+
+Nothing yet.
+
 ## [0.1.0] - 2026-12-10
 
 First public release. Everything below shipped in this version; see

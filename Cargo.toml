@@ -13,7 +13,7 @@ members = [
 exclude = ["fuzz"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
@@ -27,12 +27,12 @@ categories = ["cryptography", "command-line-utilities"]
 
 [workspace.dependencies]
 # Internal crates
-kemvyra-core = { path = "crates/kemvyra-core", version = "0.1.0" }
-kemvyra-kem = { path = "crates/kemvyra-kem", version = "0.1.0" }
-kemvyra-signatures = { path = "crates/kemvyra-signatures", version = "0.1.0" }
-kemvyra-encryption = { path = "crates/kemvyra-encryption", version = "0.1.0" }
-kemvyra-keystore = { path = "crates/kemvyra-keystore", version = "0.1.0" }
-kemvyra-ffi = { path = "crates/kemvyra-ffi", version = "0.1.0" }
+kemvyra-core = { path = "crates/kemvyra-core", version = "0.1.1" }
+kemvyra-kem = { path = "crates/kemvyra-kem", version = "0.1.1" }
+kemvyra-signatures = { path = "crates/kemvyra-signatures", version = "0.1.1" }
+kemvyra-encryption = { path = "crates/kemvyra-encryption", version = "0.1.1" }
+kemvyra-keystore = { path = "crates/kemvyra-keystore", version = "0.1.1" }
+kemvyra-ffi = { path = "crates/kemvyra-ffi", version = "0.1.1" }
 
 # Cryptography (vetted implementations; see docs/DEPENDENCIES.md)
 ml-kem = { version = "0.3.7", features = ["getrandom", "zeroize"] }
